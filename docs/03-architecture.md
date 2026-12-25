@@ -18,12 +18,16 @@
 
 ### 構成図
 
+以下は構成要素の記入例です。実際に利用するコンポーネント、外部サービス、通信方向と信頼境界に置き換えてください。フローの詳細は後述のシーケンス図に記入します。
+
 ```mermaid
 flowchart LR
-  User["User"] --> App["Application"]
-  App --> API["API"]
-  API --> DB["Database"]
-  API --> External["External Services"]
+  User["利用者"] --> Web["画面"]
+  subgraph System["対象システム"]
+    Web --> API["API"]
+    API --> DB[("データベース")]
+  end
+  API --> External["外部サービス"]
 ```
 
 ### 構成要素
@@ -74,18 +78,43 @@ flowchart LR
 
 ## データフロー
 
+主要なユースケースごとに複製し、`UC-xxx`、`FR-xxx`、API の操作 ID を記入します。`alt` には認可失敗や外部サービス障害など、設計対象の分岐を記入してください。以下は汎用例であり、初期サンプルの `hello()` の処理を示すものではありません。
+
 ```mermaid
 sequenceDiagram
-  participant User
-  participant App
-  participant API
-  participant DB
-  User->>App: 操作
-  App->>API: リクエスト
-  API->>DB: 読み書き
-  DB-->>API: 結果
-  API-->>App: レスポンス
-  App-->>User: 表示
+  actor User as 利用者
+  participant App as 画面
+  participant API as API
+  participant DB as データベース
+  User->>App: UC-001 の操作
+  Note over App,API: FR-001 に対応
+  App->>API: API-xxx リクエスト
+  API->>DB: データ取得または更新
+  alt 成功
+    DB-->>API: 結果
+    API-->>App: 成功応答
+    App-->>User: 結果を表示
+  else 失敗
+    DB-->>API: エラー
+    API-->>App: エラー応答
+    App-->>User: エラーを表示
+  end
+```
+
+### ドメインモデル（必要な場合）
+
+複数のドメインオブジェクトとその責務を設計する場合に使用します。単純な CRUD のみなら省略可能です。概念上の関係を示す図で、実際のテーブルと制約は `docs/05-database-design.md` の ER 図に記入します。
+
+```mermaid
+classDiagram
+  class ModelA {
+    +id
+    +operation()
+  }
+  class ModelB {
+    +id
+  }
+  ModelA "1" --> "0..*" ModelB : 関連
 ```
 
 ## API構成
@@ -151,5 +180,6 @@ sequenceDiagram
 - [ ] 技術スタックの推奨案と代替案を確認した
 - [ ] 採用理由が明確である
 - [ ] データフローが要件と整合している
+- [ ] 構成図とシーケンス図の要素・処理が一致している
 - [ ] セキュリティ方針が非機能要件と整合している
 - [ ] 次の詳細設計フェーズに進むことを承認した

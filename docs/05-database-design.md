@@ -19,6 +19,26 @@ Amplify Gen 3 の PostgreSQL スキーマ、権限、保持方針を整理する
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 
+## ER 図
+
+データモデルを追加するときに、実際のテーブル名、主キー、外部キー、多重度に置き換えてください。以下は記法の例で、初期サンプルにはこのテーブルは存在しません。図にない制約や権限はテーブル詳細にも記入します。
+
+```mermaid
+erDiagram
+  ENTITY_A ||--o{ ENTITY_B : has
+  ENTITY_A {
+    uuid id PK
+  }
+  ENTITY_B {
+    uuid id PK
+    uuid entity_a_id FK
+  }
+```
+
+| 関係 | 多重度 | 外部キー | 削除時の動作 | 関連機能ID |
+| --- | --- | --- | --- | --- |
+| ENTITY_A → ENTITY_B | 1 対 0 以上 | `ENTITY_B.entity_a_id` |  |  |
+
 ## テーブル詳細
 
 ### テーブル名
