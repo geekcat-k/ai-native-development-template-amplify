@@ -1,0 +1,21 @@
+{
+  "name": "ai-native-development-template-amplify",
+  "deploy": {
+    "install": "corepack enable && pnpm install --frozen-lockfile",
+    "build": "pnpm verify",
+    "output_directory": "apps/web/dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "AI Web App Starter",
+      "emailAndPassword": {
+        "enabled": true,
+        "disableSignUp": true
+      }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}

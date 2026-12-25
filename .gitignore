@@ -1,9 +1,11 @@
 node_modules/
 dist/
 .amplify/
-amplify_outputs.json
-apps/web/public/amplify_outputs.json
+.secrets/
+amplify.local.json
 *.tsbuildinfo
 .env
 .env.*
 !.env.example
+
+/amplify.local.json

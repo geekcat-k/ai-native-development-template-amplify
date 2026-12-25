@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Amplify } from 'aws-amplify';
-import { generateClient } from 'aws-amplify/data';
-import type { Schema } from '../../../amplify/data/resource';
+import { createClient } from '@aws-amplifygen3/backend-client-js';
 
 export function App() {
   const [message, setMessage] = useState('Amplify に接続しています…');
@@ -9,14 +7,18 @@ export function App() {
   useEffect(() => {
     let active = true;
     async function loadHello() {
+      const backendUrl = import.meta.env.AMPLIFY_BACKEND_URL;
+      const publishableKey = import.meta.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY;
+      if (!backendUrl || !publishableKey) {
+        if (active) setMessage('接続設定がありません。Amplify Gen 3 の環境で起動してください。');
+        return;
+      }
+
       try {
-        const response = await fetch('/amplify_outputs.json');
-        if (!response.ok) throw new Error('Amplify の接続設定がありません。README のセットアップ手順を確認してください。');
-        Amplify.configure(await response.json());
-        const client = generateClient<Schema>();
-        const result = await client.queries.hello();
-        if (result.errors?.length) throw new Error('Amplify API から応答を取得できませんでした。');
-        if (active) setMessage(result.data ?? '応答が空です。');
+        const backend = createClient(backendUrl, publishableKey);
+        const { data, error } = await backend.rpc('hello');
+        if (error) throw new Error('サンプル API から応答を取得できませんでした。');
+        if (active) setMessage(typeof data === 'string' ? data : '応答が空です。');
       } catch (error) {
         if (active) setMessage(error instanceof Error ? error.message : '予期しないエラーが発生しました。');
       }
@@ -29,7 +31,7 @@ export function App() {
     <main>
       <span className="eyebrow">AI Web App Starter</span>
       <h1>Hello World</h1>
-      <p>React + Amplify Data + Function の最小構成です。</p>
+      <p>React + Amplify Gen 3 + PostgreSQL の最小構成です。</p>
       <section aria-label="APIの応答">
         <strong>サンプル API の応答</strong>
         <p>{message}</p>

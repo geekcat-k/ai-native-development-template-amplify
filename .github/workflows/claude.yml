@@ -18,7 +18,7 @@ jobs:
        github.event.comment.author_association == 'COLLABORATOR')
     runs-on: ubuntu-latest
     # ブランチ作成・コミット・Push・PR作成のため書き込み権限を付与する。
-    # AWS認証情報は渡さない。本番への公開はAmplify Hostingのブランチ設定に従う。
+    # AWS認証情報は渡さない。本番への公開はAmplify Gen 3の環境設定に従う。
     permissions:
       contents: write
       issues: write
