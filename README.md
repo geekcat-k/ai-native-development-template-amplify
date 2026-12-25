@@ -9,6 +9,7 @@
 - `amplify.jsonc` がビルドとバックエンドを定義します。`migrations/` に SQL の変更を追加できます。
 - GitHub Actions は Pull Request と `main` の変更を検証します。
 - `docs/`、`tasks/`、`prompts/` に AI と進める開発工程の雛形があります。
+- 設計書には Mermaid のユースケース図、構成図、シーケンス図、ER 図を用意しています。状態遷移図とクラス図は必要な機能に合わせて使用できます。
 
 ## 構成
 
