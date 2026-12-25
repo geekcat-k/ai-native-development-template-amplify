@@ -10,7 +10,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "aws-amplify": "^6.22.3",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

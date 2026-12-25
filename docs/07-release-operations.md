@@ -4,16 +4,16 @@
 
 ## リリース方式
 
-- Amplify Hosting は `amplify.yml` に従ってバックエンドと画面をビルドする。
-- `main` の自動ビルドを有効にするか、手動で開始するかを決めて記録する。
-- Pull Request の CI、変更差分、Amplify のビルド結果を確認する。
+- `amplify.jsonc` の `deploy` と `backend` を Amplify Gen 3 が使用する。
+- Git 連携の自動デプロイを使うか、CLI から手動デプロイするか決める。
+- Pull Request の CI、変更差分、preview の結果を確認する。
 
 ## リリース手順
 
 1. Pull Request の差分と `verify` の結果を確認する。
-2. 承認後に `main` へマージする。
-3. Amplify コンソールでビルドの成功を確認する。手動リリースの場合はコンソールからビルドを開始する。
-4. 公開 URL で画面とサンプル API の応答を確認する。
+2. SQL マイグレーション、権限、RLS の影響を確認する。
+3. preview の動作を確認し、承認後に `main` へマージする。
+4. 設定した方法で production をデプロイし、公開 URL を確認する。
 
 ## プロジェクト固有の確認項目
 
@@ -21,4 +21,4 @@
 - データ保護とバックアップ:
 - 障害時の連絡先:
 - 復旧・ロールバック手順:
-- API キーの更新担当と期限:
+- publishable key の更新手順:

@@ -9,7 +9,7 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # 型定義は実行環境（CIとAmplify HostingのNode.js 24）に揃える。
+      # 型定義は実行環境（CIとAmplify Gen 3ビルドのNode.js 24）に揃える。
       # 実行環境を上げるときに、型定義のメジャー更新も同じPull Requestで行う。
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']

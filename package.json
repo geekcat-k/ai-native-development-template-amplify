@@ -5,17 +5,14 @@
   "type": "module",
   "packageManager": "pnpm@10.14.0",
   "scripts": {
-    "dev": "node scripts/copy-outputs.mjs && pnpm --filter @starter/web dev",
+    "dev": "pnpm --filter @starter/web dev",
     "build": "pnpm --filter @starter/web build",
-    "typecheck": "pnpm --filter @starter/web typecheck && tsc --project amplify/tsconfig.json --noEmit",
+    "typecheck": "pnpm --filter @starter/web typecheck",
     "test": "pnpm --filter @starter/web test",
     "verify": "pnpm typecheck && pnpm test && pnpm build",
-    "sandbox": "ampx sandbox"
+    "local": "aws amplifygen3 local run"
   },
   "devDependencies": {
-    "@aws-amplify/backend": "^1.25.1",
-    "@aws-amplify/backend-cli": "^1.10.1",
-    "@types/node": "^24.10.0",
-    "typescript": "^5.9.3"
+    "@types/node": "^24.10.0"
   }
 }
